@@ -3,10 +3,8 @@ package tn.esprit.autolocapi.web.controller;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autolocapi.domain.Vehicule;
-import tn.esprit.autolocapi.service.IVehiculeService;
 import tn.esprit.autolocapi.service.VehiculeServiceImp;
-
-import java.util.List;
+import tn.esprit.autolocapi.web.dto.VehiculeResponseDto;
 
 @RequestMapping("vehicule")
 @RequiredArgsConstructor
@@ -25,6 +23,11 @@ public class VehiculeRestController {
     return vehiculeServiceImp.getVehiculeById(id);
     }
 
+    @GetMapping("/dto/{id}")
+    public VehiculeResponseDto getVehiculeDtoById(@PathVariable Long id){
+        return vehiculeServiceImp.getVehiculeDto(id);
+    }
+
     @PutMapping
     public Vehicule updateVehicule(@RequestBody Vehicule vehicule){
         return  vehiculeServiceImp.modifierVehicule(vehicule);
@@ -41,8 +44,29 @@ public class VehiculeRestController {
     }
 
     @PutMapping("/{idAgence}")
-    public Vehicule assignedAgence(@RequestBody Vehicule vehicule,@PathVariable Long idagence){
-        return vehiculeServiceImp.assignedAgence(vehicule, idagence);
+    public Vehicule assignedAgence(@RequestBody Vehicule vehicule, @PathVariable Long idAgence){
+        return vehiculeServiceImp.assignedAgence(vehicule, idAgence);
+    }
+
+    @PutMapping("/unassign/{idVehicule}/{idAgence}")
+    public Vehicule unassignedAgence(@PathVariable Long idVehicule, @PathVariable Long idAgence){
+        return vehiculeServiceImp.unassignedAgence(idVehicule, idAgence);
+    }
+
+    @PutMapping("/{idVehicule}/equipements/{idEquipement}")
+    public Vehicule assignVehiculeToEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement){
+        return vehiculeServiceImp.assignVehiculeToEquipement(idVehicule, idEquipement);
+    }
+
+    @PutMapping("/{idVehicule}/equipements/{idEquipement}/unassign")
+    public Vehicule unassignedEquipement(@PathVariable Long idVehicule, @PathVariable Long idEquipement){
+        return vehiculeServiceImp.unassignedEquipement(idVehicule, idEquipement);
+    }
+
+    @PostMapping("/{idAgence}")
+    public Vehicule addVehiculeWithEquipementAssignToAgence(@RequestBody Vehicule vehicule,
+                                                            @PathVariable Long idAgence){
+        return vehiculeServiceImp.addVehiculeWithEquipementAssignToAgence(vehicule, idAgence);
     }
 
 }

@@ -40,13 +40,12 @@ public class Vehicule {
     @JsonIgnore
     private List<Maintenance> maintenances;
 
-    @ManyToMany
+    @ManyToMany(cascade = CascadeType.PERSIST)
     @JoinTable(
             name = "vehicule_equipement",
             joinColumns = @JoinColumn(name = "vehicule_id"),
             inverseJoinColumns = @JoinColumn(name = "equipement_id")
     )
-    @JsonIgnore
     private List<Equipement> equipements;
 
     @OneToMany(mappedBy = "vehicule")
